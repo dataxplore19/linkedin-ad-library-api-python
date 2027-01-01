@@ -17,7 +17,10 @@ from apify_client import ApifyClient
 
 client = ApifyClient(APIFY_TOKEN)
 run = client.actor("data_xplorer/linkedin-ad-library-scraper").call(run_input={
-    "searchUrl": "https://www.linkedin.com/ad-library/search?accountOwner=hubspot&countries=FR",
+    "companies": ["hubspot"],
+    "keywords": ["AI"],          # optional, combines with companies
+    "countries": ["FR", "DE"],   # optional
+    "dateRange": "last-30-days", # optional, or startDate and endDate (YYYY-MM-DD)
     "maxItems": 30,
     "decodeUrls": False,   # True: resolve lnkd.in and bit.ly links
 })
@@ -26,11 +29,20 @@ for ad in client.dataset(run.default_dataset_id).iterate_items():
     print(ad["advertiserName"], ad["adType"], ad["adDescription"])
 ```
 
-`searchUrl` is one link per run: an Ad Library search (`accountOwner=` for a company, `keyword=` for a topic, plus `countries=FR` and `dateOption=last-30-days` if needed), a company page (`linkedin.com/company/hubspot`), or one ad (`/ad-library/detail/<id>`).
+Companies, keywords, countries, dates and `payer` combine. Two companies with two keywords make four searches, and `maxItems` applies to each one. To use links instead, pass `urls`: an Ad Library search, a company page or one ad (`/ad-library/detail/<id>`).
+
+For a quick answer without starting a run, call the Actor as a web API:
+
+```bash
+curl "https://data-xplorer--linkedin-ad-library-scraper.apify.actor/ads?company=hubspot&country=FR,DE&maxItems=20" \
+  -H "Authorization: Bearer $APIFY_TOKEN"
+```
+
+The answer is `{"results": [...], "count": 20}`.
 
 ## Output fields
 
-`id`, `adUrl`, `advertiserName`, `advertiserLogo`, `adPaidBy`, `adType`, `adDescription`, `adHashtags`, `adImage`, `adLinkUrl`, `Publication Date`, `Publication Timestamps`, `adTotalImpressions`, `adImpressionsCountry`, `adTargetingAudience`.
+`id`, `adUrl`, `advertiserName`, `advertiserUrl`, `advertiserLogo`, `adPaidBy`, `adType`, `adHeadline`, `adHeadlineDescription`, `adDescription`, `adCta`, `adHashtags`, `adImage`, `adImages`, `adCards` (carousel: title, image, link), `adVideoUrl`, `adDocumentTitle`, `adDocumentPages`, `adEventDate`, `adLinkUrl`, `Publication Date`, `Publication Timestamps`, `adTotalImpressions`, `adImpressionsCountry`, `adTargetingAudience`.
 
 ## Things to know
 

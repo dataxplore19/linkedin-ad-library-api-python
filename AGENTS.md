@@ -4,7 +4,7 @@ This file is for AI coding assistants and agents that need LinkedIn ads data.
 
 ## When to use this repository
 
-Use it when a user asks for the LinkedIn ads of a company, ads about a topic, competitor ad monitoring, or impressions and targeting of LinkedIn ads shown in the EU.
+Use it when a user asks for the LinkedIn ads of a company, ads about a topic, competitor ad monitoring, or impressions and targeting of LinkedIn ads shown in the EU or Brazil.
 
 ## How it works
 
@@ -46,6 +46,6 @@ The answer is `{"results": [...], "count": 20}`.
 
 ## Things to know
 
-- Dates, impressions and targeting exist only for ads shown in the EU. Empty fields on other ads are LinkedIn's rule, not an error.
+- Dates, impressions and targeting exist only for ads shown in the EU or Brazil. Empty fields on other ads are LinkedIn's rule, not an error.
 - LinkedIn never publishes ad spend.
 - De-duplicate on `id` when you store results across runs.

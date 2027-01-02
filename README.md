@@ -2,7 +2,7 @@
 
 ![LinkedIn Ad Library in Python](assets/header.png)
 
-Get the ads of any company on LinkedIn in Python and save them to CSV: ad copy, every image, video, format, landing page and payer, plus run dates, impressions by country and targeting for ads shown in the EU. You can search by company or keyword, and get a Telegram alert for each new ad of a competitor.
+Get the ads of any company on LinkedIn in Python and save them to CSV: ad copy, every image, video, format, landing page and payer, plus run dates, impressions by country and targeting for ads shown in the EU or Brazil. You can search by company or keyword, and get a Telegram alert for each new ad of a competitor.
 
 The data comes from the public [LinkedIn Ad Library](https://www.linkedin.com/ad-library), through the [LinkedIn Ads Library Scraper](https://apify.com/data_xplorer/linkedin-ad-library-scraper?fpr=6vi1cs) Actor on Apify. No LinkedIn account, no cookies, no proxy to set up: 30 ads take about 10 seconds.
 
@@ -70,12 +70,12 @@ export TELEGRAM_CHAT_ID="your_chat_id"
 | `images` | Every image, one per line: carousel cards, document pages |
 | `video` | Video file (MP4), for video ads |
 | `landingPage` | Destination link, when the ad has one |
-| `start`, `end` | First and last day of the ad (EU ads) |
-| `impressions` | Range, for example `10k-50k` (EU ads) |
-| `countries` | Share of impressions by country (EU ads) |
-| `targeting` | Language, location and audience criteria (EU ads) |
+| `start`, `end` | First and last day of the ad (EU and Brazil ads) |
+| `impressions` | Range, for example `10k-50k` (EU and Brazil ads) |
+| `countries` | Share of impressions by country (EU and Brazil ads) |
+| `targeting` | Language, location and audience criteria (EU and Brazil ads) |
 
-LinkedIn publishes dates, impressions and targeting only for ads shown in the European Union. For the other ads, these columns are empty. Add `--country FR` (or another EU country) to get ads with the full details.
+LinkedIn publishes dates, impressions and targeting only for ads shown in the European Union or in Brazil. For the other ads, these columns are empty. Add `--country FR` (or another EU country, or `BR`) to get ads with the full details.
 
 Ads append to the CSV and are de-duplicated by ID, so you can run the script as often as you like. Each run is billed for the ads it reads, including those you already have.
 
@@ -100,6 +100,7 @@ copies = df["text"].dropna().tolist()   # for a summary of a competitor's messag
 
 ## Other tools
 
+- [linkedin-ad-library-api-node](https://github.com/dataxplore19/linkedin-ad-library-api-node): this script in Node.js
 - [facebook-ads-library-api-python](https://github.com/dataxplore19/facebook-ads-library-api-python): the same for Facebook and Instagram ads
 - [tiktok-ads-library-api-python](https://github.com/dataxplore19/tiktok-ads-library-api-python): the same for TikTok ads
 

@@ -1,7 +1,7 @@
 """LinkedIn Ad Library in Python: ads of any company or about any keyword, export to CSV, alerts on new ads.
 
 Gets the data through the Apify Actor data_xplorer/linkedin-ad-library-scraper: ad copy, creative, format,
-landing page, payer and, for ads shown in the EU, run dates, impressions by country and targeting.
+landing page, payer and, for ads shown in the EU or Brazil, run dates, impressions by country and targeting.
 
 Examples:
     python linkedin_ads.py --company hubspot salesforce --max 30
